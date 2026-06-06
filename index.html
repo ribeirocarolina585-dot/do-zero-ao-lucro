@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Zero ao Lucro — 105 Receitas de Bolo no Pote & Copo da Felicidade</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5eafb;
+    color: #2d1a3a;
+    line-height: 1.6;
+}
+.container { max-width: 820px; margin: 0 auto; padding: 20px; }
+
+/* CAPA */
+.capa {
+    text-align: center;
+    padding: 25px 20px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    background: linear-gradient(180deg, #e8d4f0 0%, #f5eafb 100%);
+}
+.capa img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(90,26,110,0.25);
+    margin-bottom: 20px;
+}
+.capa h1 {
+    font-size: 2em;
+    color: #4a1060;
+    margin-bottom: 6px;
+}
+.capa .sub {
+    font-size: 1.1em;
+    color: #7B2D8E;
+    margin-bottom: 5px;
+}
+.capa .badge {
+    display: inline-block;
+    background: #d4a857;
+    color: #fff;
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+/* SEÇÕES */
+section { margin-bottom: 40px; }
+h2 {
+    font-size: 1.5em;
+    color: #4a1060;
+    border-bottom: 3px solid #d4a857;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+h3 { font-size: 1.15em; color: #7B2D8E; margin: 12px 0 8px; }
+
+/* GRADE DE FOTOS - MOSTRANDO O QUE A PESSOA VAI APRENDER */
+.grade-fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.item-foto {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: 0.3s;
+}
+.item-foto:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.item-foto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+.item-foto p {
+    padding: 10px 8px;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #4a1060;
+    background: #faf5fd;
+}
+
+/* QUEM SOU EU */
+.bio {
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+.bio img {
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #d4a857;
+}
+.bio-texto { flex: 1; }
+.bio-texto p { margin-bottom: 10px; font-size: 0.98em; }
+
+/* LISTA DE PRODUTOS APRENDIDOS */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.produto-card {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid #7B2D8E;
+}
+.produto-card h4 { color: #4a1060; margin-bottom: 4px; font-size: 1em; }
+.produto-card p { font-size: 0.85em; color: #666; }
+
+/* O QUE TEM NO EBOOK */
+.conteudo-lista {
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.conteudo-lista .bloco {
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #e0d0ea;
+}
+.conteudo-lista .bloco:last-child { border: none; margin: 0; padding: 0; }
+.conteudo-lista .bloco strong { color: #4a1060; font-size: 1.05em; }
+.conteudo-lista .bloco .detalhe { font-size: 0.87em; color: #7a5a8a; margin-top: 3px; }
+
+/* BÔNUS E DESTAQUES */
+.destaque-box {
+    background: linear-gradient(135deg, #f5eafb, #e8d4f0);
+    border: 2px solid #d4a857;
+    border-radius: 14px;
+    padding: 30px 25px;
+    text-align: center;
+}
+.destaque-box h3 { font-size: 1.3em; color: #4a1060; }
+.destaque-box p { font-size: 1em; margin: 8px 0; color: #555; }
+
+/* PARA QUEM É */
+.para-quem {
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.para-quem p { margin-bottom: 8px; font-size: 0.95em; }
+.para-quem p::before { content: "✅ "; }
+
+/* CTA */
+.cta {
+    text-align: center;
+    background: linear-gradient(135deg, #4a1060, #7B2D8E);
+    padding: 40px 25px;
+    border-radius: 20px;
+    color: #fff;
+    margin-bottom: 30px;
+}
+.cta h2 { color: #FFD700; border: none; font-size: 1.8em; margin-bottom: 10px; }
+.cta .preco {
+    font-size: 3em;
+    font-weight: bold;
+    color: #FFD700;
+    margin: 12px 0;
+}
+.cta .preco small { font-size: 0.35em; color: #d4b0e8; }
+.cta .btn {
+    display: inline-block;
+    background: #FFD700;
+    color: #4a1060;
+    padding: 18px 55px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+}
+.cta .btn:hover { background: #ffe44d; transform: scale(1.04); }
+.cta .btn-wa {
+    display: inline-block;
+    background: #25D366;
+    color: #fff;
+    padding: 16px 45px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: 0.3s;
+    margin-left: 10px;
+}
+.cta .btn-wa:hover { background: #20bd5a; transform: scale(1.04); }
+.cta .aviso { margin-top: 12px; font-size: 0.82em; color: #d4b0e8; }
+
+/* FAQ */
+.faq-item {
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.faq-item strong { color: #4a1060; display: block; margin-bottom: 4px; }
+.faq-item p { font-size: 0.92em; color: #555; }
+
+/* RODAPÉ */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #a08972;
+    font-size: 0.82em;
+    border-top: 1px solid #e8d8f0;
+}
+
+@media (max-width: 600px) {
+    .grade-fotos { grid-template-columns: 1fr 1fr; }
+    .produtos-grid { grid-template-columns: 1fr; }
+    .bio { flex-direction: column; align-items: center; text-align: center; }
+    .bio img { width: 130px; height: 130px; }
+    .capa h1 { font-size: 1.4em; }
+    .cta .preco { font-size: 2.4em; }
+    .cta .btn { padding: 14px 30px; font-size: 1.1em; }
+    .cta .btn-wa { padding: 12px 25px; font-size: 1em; margin-left: 0; margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- CAPA -->
+    <div class="capa">
+        <img src="capa_bolo_pote.jpg" alt="Bolo no Pote e Copo da Felicidade">
+        <h1>Do Zero ao Lucro</h1>
+        <p class="sub">105 Receitas Completas para Lucrar na Confeitaria</p>
+        <span class="badge">📖 Receitas passo a passo</span>
+    </div>
+
+    <!-- FOTOS DO QUE VAI APRENDER -->
+    <section>
+        <h2>🍰 O Que Você Vai Aprender a Fazer</h2>
+        <div class="grade-fotos">
+            <div class="item-foto">
+                <img src="imagens_vendas/copo_felicidade.jpg" alt="Copo da Felicidade">
+                <p>🥤 Copo da Felicidade<br><small>30 sabores incríveis</small></p>
+            </div>
+            <div class="item-foto">
+                <img src="imagens_vendas/bolo_pote.jpg" alt="Bolo no Pote">
+                <p>🧁 Bolo no Pote<br><small>50 sabores diferentes</small></p>
+            </div>
+            <div class="item-foto">
+                <img src="imagens_vendas/brigadeiros_coxinhas.jpg" alt="Brigadeiros e Coxinhas Doces">
+                <p>🍩 Coxinhas Doces &amp; Cones<br><small>10 receitas exclusivas</small></p>
+            </div>
+            <div class="item-foto">
+                <img src="imagens_vendas/massas_recheios.jpg" alt="Massas, Recheios e Caldas">
+                <p>📋 Massas, Recheios &amp; Caldas<br><small>15 receitas base</small></p>
+            </div>
+            <div class="item-foto">
+                <img src="imagens_vendas/dicas_profissionais.jpg" alt="Dicas e Técnicas">
+                <p>📖 Dicas &amp; Técnicas<br><small>Montagem, validade, rendimento</small></p>
+            </div>
+            <div class="item-foto">
+                <img src="capa_bolo_pote.jpg" alt="Ebook Completo" style="object-position: center 30%;">
+                <p>📘 Ebook Completo<br><small>105 receitas em PDF</small></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O EBOOK -->
+    <section>
+        <h2>📚 O Que Tem no Ebook</h2>
+        <div class="conteudo-lista">
+            <div class="bloco">
+                <strong>🧁 50 Receitas de Bolo no Pote</strong>
+                <div class="detalhe">Chocolate, Baunilha, Cenoura, Red Velvet, Limão, Maracujá, Morango, Coco, Café, Banana, Paçoca, Oreo, Churros, Nutella, Doce de Leite, Abacaxi, Uva, Leite Ninho, Brigadeiro, Beijinho, Prestígio, Sonho de Valsa e muito mais!</div>
+            </div>
+            <div class="bloco">
+                <strong>🥤 30 Receitas de Copo da Felicidade</strong>
+                <div class="detalhe">Chocolate Belga, Morango, Maracujá, Limão Siciliano, Manga, Abacaxi, Coco, Paçoca, Oreo, Nutella, Doce de Leite, Leite Ninho, Brigadeiro, Churros e mais!</div>
+            </div>
+            <div class="bloco">
+                <strong>📋 15 Massas, Recheios &amp; Caldas</strong>
+                <div class="detalhe">Massa de Chocolate, Baunilha, Cenoura, Limão, Coco • Recheios: Brigadeiro, Doce de Leite, Mousse de Maracujá, Mousse de Chocolate, Leite Ninho, Paçoca • Caldas: Chocolate, Caramelo, Morango, Maracujá</div>
+            </div>
+            <div class="bloco">
+                <strong>🍩 5 Coxinhas Doces</strong>
+                <div class="detalhe">Chocolate, Brigadeiro, Beijinho, Paçoca, Nutella</div>
+            </div>
+            <div class="bloco">
+                <strong>🍦 5 Cones Trufados</strong>
+                <div class="detalhe">Chocolate, Morango, Maracujá, Leite Ninho, Prestígio</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEM SOU EU -->
+    <section>
+        <h2>👩‍🍳 Quem Sou Eu</h2>
+        <div class="bio">
+            <img src="imagens_vendas/carolina_foto.jpg" alt="Carolina Ribeiro">
+            <div class="bio-texto">
+                <p><strong>Olá, sou Carolina Ribeiro</strong>, criadora da <strong>Delícias na Hora</strong>.</p>
+                <p>Eu amo confeitaria! Foi por esse amor que montei minha loja no iFood para trabalhar com aquilo que sempre estudei e me apaixonei. Fiz cursos, me especializei, e cada receita que aprendi carrega um pouco da minha dedicação e carinho.</p>
+                <p>Neste ebook, reuni <strong>105 receitas</strong> completas com passo a passo detalhado — de bolos no pote a copos da felicidade, passando por massas, recheios, caldas, coxinhas doces e cones trufados.</p>
+                <p><strong>A confeitaria é uma obra de arte e eu quero transformar a sua vida!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section>
+        <div class="destaque-box">
+            <h3>🌟 Por Que Este Ebook é Para Você</h3>
+            <p>💰 <strong>Ganhe mais de R$ 2.000 por mês</strong> trabalhando de casa com receitas que vendem</p>
+            <p>📝 <strong>Receitas testadas</strong> — passo a passo detalhado, do iniciante ao avançado</p>
+            <p>💰 <strong>Lucro real</strong> — ingredientes acessíveis, receitas que vendem</p>
+            <p>🏠 <strong>Trabalhe de casa</strong> — comece com pouco e cresça aos poucos</p>
+            <p>🎯 <strong>Variedade que vende</strong> — 105 opções para nunca repetir o cardápio</p>
+        </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section>
+        <h2>🎯 Para Quem é Este Ebook</h2>
+        <div class="para-quem">
+            <p>Quer transformar a confeitaria na sua renda principal</p>
+            <p>Quer começar a fazer doces para vender e não sabe por onde</p>
+            <p>Já faz doces mas quer diversificar o cardápio com novas receitas</p>
+            <p>É confeiteira e busca receitas testadas e aprovadas</p>
+            <p>Quer aprender a fazer bolo no pote e copo da felicidade do zero</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+        <h2>🔥 Garanta Seu Ebook Agora</h2>
+        <p>105 receitas completas de Bolo no Pote &amp; Copo da Felicidade</p>
+        <div class="preco">R$ 10,00 <small>à vista</small></div>
+        <p style="font-size:0.9em; color:#d4b0e8;">Receba o PDF no seu WhatsApp ou e-mail</p>
+        <a class="btn" href="#">QUERO MEU EBOOK</a>
+        <p class="aviso">Pagamento 100% seguro • Acesso vitalício • PDF para baixar</p>
+    </div>
+
+    <!-- FAQ -->
+    <section>
+        <h2>❓ Dúvidas Frequentes</h2>
+        <div class="faq-item">
+            <strong>📌 Como vou receber o ebook?</strong>
+            <p>Após a confirmação do pagamento, você recebe o PDF completo no seu WhatsApp ou e-mail.</p>
+        </div>
+        <div class="faq-item">
+            <strong>📌 Preciso de experiência em confeitaria?</strong>
+            <p>Não! As receitas são explicadas passo a passo, com ingredientes e medidas caseiras. Ideal para iniciantes.</p>
+        </div>
+        <div class="faq-item">
+            <strong>📌 Cada receita tem massa, recheio e montagem separados?</strong>
+            <p>Sim! Cada receita de Bolo no Pote e Copo da Felicidade tem ingredientes da massa, preparo da massa, ingredientes do recheio, preparo do recheio e montagem em camadas — tudo separado e detalhado.</p>
+        </div>
+        <div class="faq-item">
+            <strong>📌 Tem garantia?</strong>
+            <p>Sim! Se por algum motivo você não ficar satisfeita, devolvemos 100% do seu dinheiro.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Delícias na Hora &copy; 2026 — Carolina Ribeiro</p>
+        <p>Este produto é vendido por <strong>Carolina Ribeiro</strong> — (11) 91400-2547</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
